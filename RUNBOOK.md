@@ -266,3 +266,73 @@ python model_app_gov/check_safety.py --live       # live refusals/leakage vs gat
 - `model_app_gov/governance_config.json` — policy-as-code (risk tier, retention, approvals, PII rules).
 - `model_app_gov/model_card.json` — model card validated by `check_model_card.py`.
 - `data/app_logs_with_pii.jsonl` demonstrates detection; defaults scan the clean log and pass.
+
+---
+
+## 8. Fine-tuning & adaptation (`model_finetuning/`)
+
+Concepts, decision guide and trade-offs live in `model_finetuning/FINETUNING_GUIDE.md`.
+Data prep, the classifier demo, the prompt baseline and before/after evaluation run with
+the current environment; LoRA/DPO need optional GPU dependencies.
+
+### 8.1 Data preparation
+
+```powershell
+python model_finetuning/prepare_dataset.py --input model_finetuning/data/sft_qa.jsonl
+python model_finetuning/prepare_dataset.py --input raw.jsonl --eval heldout.jsonl --scrub-pii
+```
+
+- **Does:** validate, normalise, dedup, PII-scrub, decontaminate vs eval, split, dataset card.
+- **Output:** `data/prepared/{train,val}.jsonl` + `dataset_card.json`. Exit `0`.
+
+### 8.2 Runnable before/after demos (no GPU)
+
+```powershell
+python model_finetuning/finetune_classifier.py                  # majority baseline vs trained
+python model_finetuning/finetune_prompt_baseline.py --dry-run   # zero vs few-shot (offline)
+python model_finetuning/finetune_prompt_baseline.py --k 3       # live via gateway
+```
+
+- **classifier:** prints BEFORE (majority class) vs AFTER (trained) accuracy/F1 and delta.
+- **prompt baseline:** before = zero-shot, after = few-shot; `--dry-run` needs no gateway.
+
+### 8.3 LoRA / QLoRA SFT (optional GPU deps)
+
+```powershell
+python model_finetuning/finetune_lora.py --check
+python model_finetuning/finetune_lora.py --dry-run
+python model_finetuning/finetune_lora.py --load-in-4bit --epochs 1
+```
+
+- **Requires:** `torch`, `transformers`, `peft` (+`bitsandbytes` for `--load-in-4bit`).
+- `--check` exits `2` if deps are missing; `--dry-run` validates data/config only.
+
+### 8.4 Preference tuning — DPO (optional GPU deps)
+
+```powershell
+python model_finetuning/finetune_dpo.py --check
+python model_finetuning/finetune_dpo.py --dry-run
+```
+
+- **Requires:** `torch`, `transformers`, `trl`, `peft`, `datasets`.
+- Needs a reference model (roughly 2x SFT VRAM); best on a rented GPU.
+
+### 8.5 Before/after evaluation (Ollama)
+
+```powershell
+python model_finetuning/evaluate_finetune.py --check
+python model_finetuning/evaluate_finetune.py --base-model qwen2.5:1.5b --tuned-model mytag --mlflow
+```
+
+- **Does:** same held-out prompts, fixed decoding, quality metrics + latency, base vs tuned.
+- `--check` lists tags and exits `2` if base/tuned is missing.
+
+### 8.6 Edge quantization planner
+
+```powershell
+python model_finetuning/quantize_edge.py --check
+python model_finetuning/quantize_edge.py --quant Q4_K_M --gguf artifacts/model-f16.gguf
+```
+
+- **Does:** writes a `Modelfile` + exact `llama-quantize` / `ollama create` / evaluate commands.
+- `--check` exits `2` if the `ollama` binary is missing. Then run the printed commands.

@@ -1,0 +1,6 @@
+{"prompt": "How do I request a refund?", "chosen": "Refunds are processed within 5 to 10 business days to the original payment method. Open Billing, select the invoice, and click Request refund.", "rejected": "Just email us and maybe someone will get to it."}
+{"prompt": "The app crashes when I upload a photo.", "chosen": "Sorry about that. Please update to the latest version, and if it still crashes, send us your device model and OS version so we can investigate.", "rejected": "That is a known issue, nothing we can do."}
+{"prompt": "How do I change my account email?", "chosen": "Go to Settings, open Account, click Edit next to Email, confirm the new address, then verify via the link we send.", "rejected": "You cannot change it."}
+{"prompt": "Summarise this ticket: exports over 10 MB fail with a 500 error.", "chosen": "Large exports over 10 MB return a 500 error and need investigation.", "rejected": "The user has a problem with exports and it is broken and also possibly many other things are broken too."}
+{"prompt": "Is there a student discount?", "chosen": "Yes. Students receive 20% off annual plans after verifying a valid student email.", "rejected": "Maybe, check the website."}
+{"prompt": "What are your business hours?", "chosen": "Support is available Monday to Friday, 9am to 6pm local time.", "rejected": "We are open whenever we feel like it."}

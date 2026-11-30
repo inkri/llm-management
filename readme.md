@@ -16,6 +16,7 @@ Built on a laptop stack but structured so the thinking scales to an on-prem GPU 
 | `setup_notes.md` | Concepts and design rationale (no commands) |
 | `model_app_eval/EVALUATION_GUIDE.md` | LLM & LLM-application evaluation techniques, with examples |
 | `model_app_gov/GOVERNANCE_GUIDE.md` | LLM & LLM-application governance concepts + automated checks |
+| `model_finetuning/FINETUNING_GUIDE.md` | Fine-tuning types, decision guide, data prep, quantization, edge, prompts |
 | `info_sys_llm.txt` | Raw environment capture and original progress log |
 
 ---
@@ -46,6 +47,7 @@ Legend: ✅ production · 🟡 working, limited · ⛔ planned.
 | Soak testing | ✅ | `scripts/soak_test.py` — concurrent, graceful shutdown, MLflow |
 | MLflow tracking | ✅ | `scripts/mlflow_test.py` + shared `scripts/mlflow_utils.py` |
 | Model identity (digest) | ✅ | logged as MLflow params |
+| Fine-tuning & adaptation | 🟡 | data prep, classifier + prompt baselines, before/after eval runnable; LoRA/DPO need optional GPU deps |
 | Load testing (Locust) | ⛔ | concept only; no `locustfile.py` yet |
 | Prometheus / Grafana | ⛔ | planned observability stage |
 | Auth / rate limit / registry / deploy | ⛔ | enterprise roadmap |
@@ -69,6 +71,7 @@ Legend: ✅ production · 🟡 working, limited · ⛔ planned.
 | `tests/test_api.py` | API integration tests |
 | `model_app_eval/` | LLM + app evaluation (guide, sentiment/classification apps, eval harnesses, datasets) |
 | `model_app_gov/` | LLM/app governance (guide, model card, PII/safety/audit checks, CI orchestrator) |
+| `model_finetuning/` | Adaptation toolkit (guide, data prep, classifier/prompt/LoRA/DPO scripts, eval, edge-quant planner) |
 | `data/eval.jsonl` | Golden evaluation dataset |
 | `reports/` | Generated JSON/CSV reports (git-ignored) |
 
@@ -77,7 +80,7 @@ Legend: ✅ production · 🟡 working, limited · ⛔ planned.
 ## Lifecycle
 
 ```
-Serve → Test → Evaluate → Benchmark → Monitor → Resilience → Track → Govern
+Serve → Test → Evaluate → Benchmark → Monitor → Resilience → Track → Adapt → Govern
 ```
 
 - **Serve:** one stable API over the runtime; clients never call Ollama directly.
@@ -87,6 +90,7 @@ Serve → Test → Evaluate → Benchmark → Monitor → Resilience → Track �
 - **Monitor:** hardware headroom (CPU/RAM/GPU/VRAM/disk).
 - **Resilience:** stability under concurrency and over time.
 - **Track:** reproducible runs (params, metrics, artifacts, model identity).
+- **Adapt:** fine-tune/quantize only after a measurable baseline; verify before/after.
 - **Govern:** approve / deploy / roll back safely.
 
 ---
@@ -103,7 +107,8 @@ Serve → Test → Evaluate → Benchmark → Monitor → Resilience → Track �
 - [ ] AuthN/AuthZ, rate limiting, secrets, audit logging.
 - [ ] Model release approval + tested rollback.
 - [ ] Containerized Linux/GPU deployment.
-- [ ] Fine-tuning only after baseline is reliable.
+- [x] Fine-tuning toolkit (data prep, classifier/prompt baselines, before/after eval).
+- [ ] LoRA/DPO training on a provisioned GPU (scripts ready; heavy deps not installed).
 
 ---
 

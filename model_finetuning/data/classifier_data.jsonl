@@ -1,0 +1,40 @@
+{"text": "I was charged twice for my subscription this month.", "label": "billing"}
+{"text": "My invoice shows the wrong total amount.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my card.", "label": "billing"}
+{"text": "Why did my bill increase this month?", "label": "billing"}
+{"text": "I need an itemized receipt for my last payment.", "label": "billing"}
+{"text": "The coupon code was not applied to my order.", "label": "billing"}
+{"text": "How do I update my payment method?", "label": "billing"}
+{"text": "I cancelled but was still billed.", "label": "billing"}
+{"text": "Can I get a breakdown of the charges?", "label": "billing"}
+{"text": "The tax amount on my invoice looks incorrect.", "label": "billing"}
+{"text": "The app crashes when I upload a photo.", "label": "technical"}
+{"text": "The dashboard will not load in my browser.", "label": "technical"}
+{"text": "I keep getting a 500 error from the API.", "label": "technical"}
+{"text": "The mobile app freezes on the login screen.", "label": "technical"}
+{"text": "File uploads fail for anything over 10 MB.", "label": "technical"}
+{"text": "The sync feature is not working today.", "label": "technical"}
+{"text": "I see a blank page after clicking export.", "label": "technical"}
+{"text": "The website is extremely slow right now.", "label": "technical"}
+{"text": "The integration with Slack stopped working.", "label": "technical"}
+{"text": "Getting a timeout error when saving settings.", "label": "technical"}
+{"text": "How do I change the email on my account?", "label": "account"}
+{"text": "I cannot log in, my password is rejected.", "label": "account"}
+{"text": "Please help me reset my two-factor authentication.", "label": "account"}
+{"text": "How do I delete my account?", "label": "account"}
+{"text": "I want to update my profile picture.", "label": "account"}
+{"text": "Can I transfer my subscription to another account?", "label": "account"}
+{"text": "My account was locked after failed logins.", "label": "account"}
+{"text": "How do I add another user to my account?", "label": "account"}
+{"text": "I need to change my registered phone number.", "label": "account"}
+{"text": "I forgot my username, how can I recover it?", "label": "account"}
+{"text": "Do you offer student discounts?", "label": "other"}
+{"text": "What are your business hours?", "label": "other"}
+{"text": "Are there any job openings at your company?", "label": "other"}
+{"text": "Where can I find your terms of service?", "label": "other"}
+{"text": "Do you ship internationally?", "label": "other"}
+{"text": "Can I schedule a product demo?", "label": "other"}
+{"text": "Is there an API documentation page?", "label": "other"}
+{"text": "How do I become a partner?", "label": "other"}
+{"text": "Do you have a mobile app?", "label": "other"}
+{"text": "What is your refund policy for annual plans?", "label": "other"}

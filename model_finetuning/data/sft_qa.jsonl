@@ -1,0 +1,12 @@
+{"instruction": "Classify the customer message into one of: billing, technical, account, other.", "input": "I was charged twice for my subscription this month.", "output": "billing"}
+{"instruction": "Classify the customer message into one of: billing, technical, account, other.", "input": "The app crashes every time I upload a photo.", "output": "technical"}
+{"instruction": "Classify the customer message into one of: billing, technical, account, other.", "input": "I cannot log in because my password is rejected.", "output": "account"}
+{"instruction": "Classify the customer message into one of: billing, technical, account, other.", "input": "Do you offer student discounts?", "output": "other"}
+{"instruction": "Answer the customer question briefly and accurately.", "input": "How long does a refund take?", "output": "Refunds are processed within 5 to 10 business days to the original payment method."}
+{"instruction": "Answer the customer question briefly and accurately.", "input": "How do I reset my password?", "output": "Open the login page, click 'Forgot password', and follow the emailed reset link."}
+{"instruction": "Rewrite the reply in a professional, empathetic tone.", "input": "We can't fix that. Not our problem.", "output": "I am sorry for the inconvenience. We are looking into this now and will keep you updated until it is resolved."}
+{"instruction": "Summarise the ticket in one sentence.", "input": "The user reports that exports fail with a 500 error after uploading files larger than 10 MB. They use Chrome on Windows 11 and it started after the last update.", "output": "Exports over 10 MB fail with a 500 error on Chrome/Windows 11 since the last update."}
+{"instruction": "Extract the order number from the message.", "input": "Hi, my order #A10293 never arrived and I need a status update.", "output": "A10293"}
+{"instruction": "Extract the order number from the message.", "input": "Please check order B-44120, the box was damaged.", "output": "B-44120"}
+{"instruction": "Convert the FAQ answer into a single JSON object with keys 'topic' and 'answer'.", "input": "Question: What are your business hours? Answer: We are open Monday to Friday, 9am to 6pm.", "output": "{\"topic\": \"business hours\", \"answer\": \"Monday to Friday, 9am to 6pm\"}"}
+{"instruction": "Convert the FAQ answer into a single JSON object with keys 'topic' and 'answer'.", "input": "Question: Do you ship internationally? Answer: Yes, we ship to most countries.", "output": "{\"topic\": \"shipping\", \"answer\": \"Yes, we ship to most countries\"}"}

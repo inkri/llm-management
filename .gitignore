@@ -27,6 +27,10 @@ system_metrics.csv
 gpu_metrics.csv
 reports/
 
+# Fine-tuning generated outputs
+model_finetuning/artifacts/
+model_finetuning/data/prepared/
+
 # Editor / OS
 .vscode/
 .idea/
