@@ -46,13 +46,26 @@ LOG_LEVEL=INFO
 ```powershell
 # Terminal A — MLflow tracking server
 mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000
+ http://127.0.0.1:5000
 
 # Terminal B — FastAPI gateway
 uvicorn app.main:app --host 127.0.0.1 --port 8000
+http://127.0.0.1:8000/docs
 ```
 
 Ollama must be running (a Windows service is fine; otherwise `ollama serve`).
+#### Download and inspect the model
 
+Use Qwen 2.5 1.5B as the initial model:
+
+```powershell
+ollama pull qwen2.5:1.5b
+```
+
+Run an interactive session:
+
+```powershell
+ollama run qwen2.5:1.5b
 ---
 
 ## 2. Run & check each script
