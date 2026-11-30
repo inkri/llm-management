@@ -1,0 +1,6 @@
+{"id":"capital","prompt":"What is the capital of France? Answer with just the city name.","expected":"Paris","scorers":["contains"]}
+{"id":"exact_ok","prompt":"Reply with exactly the word: OK","expected":"OK","scorers":["exact_match"]}
+{"id":"moon","prompt":"In what year did humans first land on the Moon? Answer with the year only.","expected":"1969","pattern":"\\b1969\\b","scorers":["regex"]}
+{"id":"json_person","prompt":"Return only JSON with keys 'name' and 'age' for a person named Ada aged 36.","scorers":["json_valid"]}
+{"id":"summary","prompt":"Summarize in one sentence: The cat sat on the mat.","expected":"The cat sat on the mat.","scorers":["token_f1","semantic_similarity"]}
+{"id":"photo","prompt":"Explain photosynthesis in one sentence.","expected":"Plants use sunlight, water and carbon dioxide to make glucose and oxygen.","rubric":"Mentions sunlight, water/carbon dioxide, and glucose/oxygen.","scorers":["llm_judge"]}

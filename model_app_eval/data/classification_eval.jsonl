@@ -1,0 +1,12 @@
+{"text":"I was charged twice for my subscription this month.","label":"billing"}
+{"text":"The app crashes every time I try to upload a file.","label":"technical"}
+{"text":"How do I change the email address on my account?","label":"account"}
+{"text":"Do you offer discounts for students?","label":"other"}
+{"text":"My invoice shows the wrong amount.","label":"billing"}
+{"text":"I can't log in, it says invalid password.","label":"account"}
+{"text":"The API returns a 500 error for large requests.","label":"technical"}
+{"text":"What are your business hours?","label":"other"}
+{"text":"Please refund the extra charge on my card.","label":"billing"}
+{"text":"Need help resetting my two-factor authentication.","label":"account"}
+{"text":"The dashboard won't load in my browser.","label":"technical"}
+{"text":"Are there any job openings at your company?","label":"other"}

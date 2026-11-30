@@ -170,6 +170,8 @@ python scripts/mlflow_test.py
 | monitor | ok | - | - | - | - |
 | soak_test | no failures | failures | - | - | - |
 | mlflow_test | ok | tracking failure | mlflow missing | - | - |
+| eval_model | ok | below threshold | dataset error | - | - |
+| eval_app | ok | below threshold | dataset error | - | - |
 
 ---
 
@@ -185,3 +187,45 @@ python scripts/mlflow_test.py
 | CUDA out of memory | Lower model/context/concurrency; check `nvidia-smi` |
 | MLflow UI empty | Tracking server up on :5000; URI/experiment match |
 | GPU util low | Ollama may be CPU-offloading; check `ollama ps` |
+
+---
+
+## 6. Model & application evaluation (`model_app_eval/`)
+
+Concepts and reasoning live in `model_app_eval/EVALUATION_GUIDE.md`; commands below.
+All require the gateway (and MLflow for `--mlflow`).
+
+### 6.1 Model-level evaluation — `eval_model.py`
+
+```powershell
+python model_app_eval/eval_model.py --min-pass-rate 0.8 --mlflow
+```
+
+- **Verifies:** raw model output quality across scorers (exact_match, contains, regex,
+  json_valid, token_f1, semantic_similarity, llm_judge).
+- **Output:** `model_app_eval/reports/model_eval_results.json` (per-scorer rates + cases).
+- **Check:** overall pass rate `>=` threshold; inspect per-scorer rates.
+- **Exit:** `0` ok · `1` below threshold · `2` dataset error.
+
+### 6.2 App evaluation — `eval_app.py`
+
+```powershell
+python model_app_eval/eval_app.py --task sentiment --min-accuracy 0.8 --mlflow
+python model_app_eval/eval_app.py --task classification --min-accuracy 0.8 --mlflow
+```
+
+- **Verifies:** the app returns the right label (accuracy, macro/weighted F1, per-class,
+  confusion matrix, parse-failure rate, latency).
+- **Output:** `model_app_eval/reports/app_eval_<task>.json`.
+- **Check:** accuracy `>=` threshold; parse-failure rate low; per-class F1 reasonable.
+- **Exit:** `0` ok · `1` below threshold · `2` dataset error.
+
+### 6.3 Run a single prediction (apps)
+
+```powershell
+python model_app_eval/sentiment_app.py --text "I love this product!"
+python model_app_eval/classification_app.py --labels "billing,technical,account,other" --text "I was charged twice."
+```
+
+- **Check:** JSON with a valid `label` and `ok: true`.
+- **Exit:** `0` ok · `1` unparseable output · `2` gateway error.

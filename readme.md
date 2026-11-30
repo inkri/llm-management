@@ -14,6 +14,7 @@ Built on a laptop stack but structured so the thinking scales to an on-prem GPU 
 | `readme.md` (this) | Overview, status, repository map, goals |
 | `RUNBOOK.md` | One-time setup + how to run and verify each script (commands) |
 | `setup_notes.md` | Concepts and design rationale (no commands) |
+| `model_app_eval/EVALUATION_GUIDE.md` | LLM & LLM-application evaluation techniques, with examples |
 | `info_sys_llm.txt` | Raw environment capture and original progress log |
 
 ---
@@ -65,6 +66,7 @@ Legend: ✅ production · 🟡 working, limited · ⛔ planned.
 | `scripts/mlflow_test.py` | Tracking connectivity + model identity |
 | `scripts/compare_models.py` | Multi-model prompt comparison (extend to ≥2 models) |
 | `tests/test_api.py` | API integration tests |
+| `model_app_eval/` | LLM + app evaluation (guide, sentiment/classification apps, eval harnesses, datasets) |
 | `data/eval.jsonl` | Golden evaluation dataset |
 | `reports/` | Generated JSON/CSV reports (git-ignored) |
 
