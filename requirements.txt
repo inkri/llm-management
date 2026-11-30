@@ -8,3 +8,13 @@ pytest
 httpx
 mlflow
 locust
+
+# Agentic AI (llm_agents/)
+agno==3.2.1
+ollama
+mcp>=2.1.0,<3.0.0
+fastmcp>=4.0.0,<5
+openai
+
+# Fine-tuning classifier demo (model_finetuning/)
+scikit-learn

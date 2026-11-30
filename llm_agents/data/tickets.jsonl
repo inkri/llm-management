@@ -1,0 +1,5 @@
+{"id": "T-1001", "subject": "Duplicate charge", "body": "I was billed twice for the same monthly plan on my credit card.", "status": "open"}
+{"id": "T-1002", "subject": "App crash on upload", "body": "The mobile app crashes whenever I upload a photo larger than 5 MB.", "status": "in_progress"}
+{"id": "T-1003", "subject": "Refund not received", "body": "My refund was approved 12 days ago but I still do not see it on my card.", "status": "open"}
+{"id": "T-1004", "subject": "Shipping delay", "body": "My express order was supposed to arrive in 2 days but it has been a week.", "status": "escalated"}
+{"id": "T-1005", "subject": "Warranty claim", "body": "My device stopped charging after four months. Is this covered by warranty?", "status": "open"}

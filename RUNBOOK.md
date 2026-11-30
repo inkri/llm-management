@@ -336,3 +336,43 @@ python model_finetuning/quantize_edge.py --quant Q4_K_M --gguf artifacts/model-f
 
 - **Does:** writes a `Modelfile` + exact `llama-quantize` / `ollama create` / evaluate commands.
 - `--check` exits `2` if the `ollama` binary is missing. Then run the printed commands.
+
+---
+
+## 9. Agentic AI (`llm_agents/`)
+
+Concepts, evolution and evaluation live in `llm_agents/AGENTIC_AI_GUIDE.md`. All demos
+use the local Ollama model and disable Agno telemetry.
+
+### 9.1 One-time install
+
+```powershell
+pip install agno ollama "mcp>=2.1.0,<3.0.0" "fastmcp>=4.0.0,<5" openai
+```
+
+### 9.2 Run the demos
+
+```powershell
+python llm_agents/single_agent.py       # one agent + local tools
+python llm_agents/pipeline_demo.py      # planner -> policy/ticket specialists -> writer
+python llm_agents/team_demo.py          # native Agno Team (coordinator + members)
+python llm_agents/mcp_demo.py           # tools served over MCP (stdio)
+python llm_agents/skills_demo.py        # on-demand SKILL.md procedures
+```
+
+- **Model:** defaults to `LLM_MODEL`. Override with `--model`.
+- **Team caveat:** a 1.5B coordinator often answers without delegating; try
+  `--model llama3.1:8b` for native team logic, or use the deterministic pipeline.
+- **MCP:** `mcp_demo.py` spawns `llm_agents/mcp_server.py` over stdio.
+- **Skills:** folder name must equal the `SKILL.md` frontmatter `name`.
+
+### 9.3 Agent evaluation
+
+```powershell
+python llm_agents/evaluate_agents.py
+python llm_agents/evaluate_agents.py --limit 3 --model qwen2.5:1.5b
+```
+
+- **Compares:** no-tools baseline vs tool-using agent.
+- **Reports:** task success, expected-tool accuracy, tools/task, latency, tokens.
+- **Output:** `llm_agents/reports/agent_eval.json`. Exit `0` on completion.

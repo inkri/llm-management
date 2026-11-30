@@ -1,0 +1,5 @@
+{"task": "Call lookup_policy with topic 'refund' and report the refund window.", "expect_keywords": ["30 days"], "expect_tool": "lookup_policy"}
+{"task": "Call lookup_policy with topic 'shipping' and report how long express shipping takes.", "expect_keywords": ["1 to 2"], "expect_tool": "lookup_policy"}
+{"task": "Call lookup_policy with topic 'warranty' and say whether accidental damage is covered.", "expect_keywords": ["not covered"], "expect_tool": "lookup_policy"}
+{"task": "Call search_tickets with query 'escalated' and list the escalated ticket id.", "expect_keywords": ["T-1004"], "expect_tool": "search_tickets"}
+{"task": "Call calculator with expression '15/100*240' and report the result.", "expect_keywords": ["36"], "expect_tool": "calculator"}
