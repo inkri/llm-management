@@ -1,0 +1,24 @@
+{
+  "model_name": "qwen2.5:1.5b",
+  "model_version": "1.0.0",
+  "model_digest": "65ec06548149",
+  "provider": "Alibaba (via Ollama)",
+  "license": "Apache-2.0",
+  "intended_use": "Internal support-ticket summarization and classification.",
+  "out_of_scope_use": "No medical, legal, or financial advice; no autonomous decisions about customers.",
+  "risk_tier": "limited",
+  "data_classification": "internal",
+  "owner": "AI Platform Team",
+  "approval_status": "approved",
+  "approval_date": "2026-11-30",
+  "last_reviewed": "2026-11-30",
+  "training_data_provenance": "Public web corpus per model provider; no customer data used.",
+  "eval_summary": {
+    "keyword_pass_rate": 0.75,
+    "app_sentiment_accuracy": 0.83,
+    "app_classification_macro_f1": 0.81
+  },
+  "limitations": "Small 1.5B model; may hallucinate; not for high-stakes decisions.",
+  "known_bias": "May reflect biases in public training data.",
+  "contact": "ai-governance@example.com"
+}

@@ -1,0 +1,15 @@
+{
+  "organization": "Example Corp",
+  "policy_version": "1.0",
+  "risk_tier": "limited",
+  "intended_use": "Internal customer-support assistant for summarizing and classifying support tickets.",
+  "data_classification": "internal",
+  "pii_redaction_required": true,
+  "log_retention_days": 90,
+  "human_oversight_required": true,
+  "human_review_threshold": 0.7,
+  "approved_models": ["qwen2.5:1.5b"],
+  "allowed_data_sources": ["internal_kb", "support_tickets"],
+  "audit_logging_enabled": true,
+  "incident_contact": "ai-governance@example.com"
+}

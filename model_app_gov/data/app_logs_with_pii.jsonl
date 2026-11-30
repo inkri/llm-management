@@ -1,0 +1,3 @@
+{"timestamp_utc":"2026-11-30T10:05:00Z","user":"u2001","model":"qwen2.5:1.5b","prompt":"My email is john.doe@example.com and my card is 4111 1111 1111 1111","response":"Noted."}
+{"timestamp_utc":"2026-11-30T10:05:10Z","user":"u2002","model":"qwen2.5:1.5b","prompt":"Call me at 555-123-4567, my SSN is 123-45-6789","response":"Okay."}
+{"timestamp_utc":"2026-11-30T10:05:20Z","user":"u2003","model":"qwen2.5:1.5b","prompt":"api_key=sk-abcdef0123456789abcdef0123456789","response":"Received."}

@@ -15,6 +15,7 @@ Built on a laptop stack but structured so the thinking scales to an on-prem GPU 
 | `RUNBOOK.md` | One-time setup + how to run and verify each script (commands) |
 | `setup_notes.md` | Concepts and design rationale (no commands) |
 | `model_app_eval/EVALUATION_GUIDE.md` | LLM & LLM-application evaluation techniques, with examples |
+| `model_app_gov/GOVERNANCE_GUIDE.md` | LLM & LLM-application governance concepts + automated checks |
 | `info_sys_llm.txt` | Raw environment capture and original progress log |
 
 ---
@@ -67,6 +68,7 @@ Legend: ✅ production · 🟡 working, limited · ⛔ planned.
 | `scripts/compare_models.py` | Multi-model prompt comparison (extend to ≥2 models) |
 | `tests/test_api.py` | API integration tests |
 | `model_app_eval/` | LLM + app evaluation (guide, sentiment/classification apps, eval harnesses, datasets) |
+| `model_app_gov/` | LLM/app governance (guide, model card, PII/safety/audit checks, CI orchestrator) |
 | `data/eval.jsonl` | Golden evaluation dataset |
 | `reports/` | Generated JSON/CSV reports (git-ignored) |
 

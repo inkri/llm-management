@@ -229,3 +229,40 @@ python model_app_eval/classification_app.py --labels "billing,technical,account,
 
 - **Check:** JSON with a valid `label` and `ok: true`.
 - **Exit:** `0` ok · `1` unparseable output · `2` gateway error.
+
+---
+
+## 7. Governance checks (`model_app_gov/`)
+
+Concepts and rationale live in `model_app_gov/GOVERNANCE_GUIDE.md`. These checks are
+offline (no gateway needed) and behave as a CI gate.
+
+### 7.1 Run all (recommended)
+
+```powershell
+python model_app_gov/run_governance_checks.py
+```
+
+- **Verifies:** policy config, model card, PII scan, audit-log hash chain, safety-guard coverage.
+- **Output:** `model_app_gov/reports/governance_report.json`.
+- **Exit:** `0` all pass · `1` any check failed · `2` input load error.
+
+### 7.2 Individual checks
+
+```powershell
+python model_app_gov/check_model_card.py          # required fields, risk tier, approval, policy match
+python model_app_gov/scan_pii.py --path model_app_gov/data/app_logs_with_pii.jsonl --redact
+python model_app_gov/check_audit_log.py           # required fields + tamper-evident hash chain
+python model_app_gov/check_safety.py              # input-guard coverage
+python model_app_gov/check_safety.py --live       # live refusals/leakage vs gateway
+```
+
+- **scan_pii:** exit `1` if any high-severity PII/secret found; `--redact` prints a masked copy.
+- **check_safety --live:** exit `1` if guard coverage fails or live safety rate < `--min-pass-rate`.
+- **check_audit_log:** exit `1` on missing fields, broken linkage or hash mismatch.
+
+### 7.3 Policy artifacts (edit per organization)
+
+- `model_app_gov/governance_config.json` — policy-as-code (risk tier, retention, approvals, PII rules).
+- `model_app_gov/model_card.json` — model card validated by `check_model_card.py`.
+- `data/app_logs_with_pii.jsonl` demonstrates detection; defaults scan the clean log and pass.
