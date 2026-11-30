@@ -1,0 +1,10 @@
+requests
+fastapi
+uvicorn
+pydantic
+psutil
+pandas
+pytest
+httpx
+mlflow
+locust

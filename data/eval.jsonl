@@ -1,0 +1,5 @@
+
+{"prompt":"What is machine learning?","expected":"Machine learning enables systems to learn from data.","check":"learn from data"}
+{"prompt":"What is Python?","expected":"Python is a programming language.","check":"programming language"}
+{"prompt":"What is deep learning?","expected":"Deep learning uses neural networks.","check":"neural networks"}
+{"prompt":"What is an LLM?","expected":"LLM means Large Language Model.","check":"language model"}

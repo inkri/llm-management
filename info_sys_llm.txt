@@ -1,0 +1,267 @@
+PS C:\Windows\system32> ollama list
+NAME             ID              SIZE      MODIFIED
+qwen2.5:1.5b     65ec06548149    986 MB    2 minutes ago
+llama3.1:8b      46e0c10c039e    4.9 GB    10 months ago
+llama3:latest    365c0bd3c000    4.7 GB    12 months ago
+PS C:\Windows\system32> ollama ps
+NAME            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+qwen2.5:1.5b    65ec06548149    1.2 GB    100% GPU     4096       llamacpp    4 minutes from now
+PS C:\Windows\system32> nvidia-smi
+Sun Nov 29 22:52:01 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 591.66                 Driver Version: 591.66         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4050 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   45C    P0             12W /   75W |    2176MiB /   6141MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2156    C+G   ....0.4341.46\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A            3004    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A            9692    C+G   ...aude\app-6.28899.6\claude.exe      N/A      |
+|    0   N/A  N/A           10556    C+G   ....0.4341.46\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           11348    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           12160    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           12168    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A           13020    C+G   ...ot\Application\copilotapp.exe      N/A      |
+|    0   N/A  N/A           13476    C+G   ...ed_copilot\copilotapphost.exe      N/A      |
+|    0   N/A  N/A           14212    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           14244    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           15636    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           16184    C+G   ....0.4341.46\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           16732    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A           16984    C+G   ...ows\System32\NahimicSvc64.exe      N/A      |
+|    0   N/A  N/A           19092    C+G   ...8bbwe\PhoneExperienceHost.exe      N/A      |
+|    0   N/A  N/A           19176    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           19576    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A           20220    C+G   ...4__w2gh52qy24etm\Nahimic3.exe      N/A      |
+|    0   N/A  N/A           20668    C+G   ....0.4341.46\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           22452    C+G   ...1g1gvanyjgm\WhatsApp.Root.exe      N/A      |
+|    0   N/A  N/A           29660    C+G   ...am Files\VideoLAN\VLC\vlc.exe      N/A      |
+|    0   N/A  N/A           30520      C   ...a\lib\ollama\llama-server.exe      N/A      |
+|    0   N/A  N/A           30652    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A           32520    C+G   ...yb3d8bbwe\WindowsTerminal.exe      N/A      |
+|    0   N/A  N/A           36508    C+G   ...ms\Microsoft VS Code\Code.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+PS C:\Windows\system32>
+
+
+
+
+
+1. scripts/check_model.py
+Purpose: Check Ollama server, model availability and basic inference.
+python scripts/check_model.py
+
+2. app/main.py
+Purpose: Create your FastAPI inference gateway.
+uvicorn app.main:app --reload --port 8000
+Open http://localhost:8000/docs.
+
+3. tests/test_api.py
+Purpose: Automated API validation using pytest.
+pytest -v
+
+4. scripts/evaluate.py
+Purpose: Test model response quality against expected answers.
+
+
+New-Item -ItemType Directory -Force -Path data
+New-Item -ItemType File -Force -Path data/eval.jsonl
+{"prompt":"What is machine learning?","expected":"Machine learning enables systems to learn from data.","check":"learn from data"}
+{"prompt":"What is Python?","expected":"Python is a programming language.","check":"programming language"}
+{"prompt":"What is deep learning?","expected":"Deep learning uses neural networks.","check":"neural networks"}
+{"prompt":"What is an LLM?","expected":"LLM means Large Language Model.","check":"language model"}
+
+
+
+5. scripts/benchmark.py
+Purpose: Measure inference latency, P50, P95 and generation speed.
+
+6. scripts/monitor.py
+Purpose: Monitor CPU, RAM and disk usage and save metrics to CSV.
+
+7. scripts/soak_test.py
+Purpose: Test model stability under sustained requests.
+
+8. scripts/compare_models.py
+Purpose: Compare different model versions using identical prompts.
+
+
+9. Create a test tracking script
+Create scripts/mlflow_test.py.
+python scripts/mlflow_test.py
+
+
+
+10. Correct execution order in VS Code
+Keep two terminals open:
+Terminal 1 – Ollama
+ollama serve
+
+If Ollama is already running as a Windows service, don't start another instance.
+
+Terminal 2 – Project
+.venv\Scripts\activate
+python scripts/check_model.py
+uvicorn app.main:app --port 8000
+Keep FastAPI running while testing the following scripts in another terminal.
+
+Terminal 3 – Testing
+pytest -v
+python scripts/evaluate.py
+python scripts/benchmark.py
+python scripts/monitor.py
+python scripts/soak_test.py
+python scripts/compare_models.py
+
+
+
+10. Important debugging checks
+Error	What to check
+Connection refused 11434	Ollama running?
+Model not found	ollama list
+Connection refused 8000	FastAPI running?
+Module not found	Activate .venv, install requirements
+Timeout	Model loading or inference taking too long
+Empty response	Inspect Ollama API response
+CUDA out of memory	Check nvidia-smi, reduce model/context
+
+One important coding practice: When copying code from ChatGPT into VS Code, copy the contents of each code block separately, including indentation. Never combine imports and statements onto one line.
+
+My suggestion: First get scripts 1–5 working. That gives you a complete local inference and evaluation pipeline. Then add monitoring, load testing and MLflow.
+
+======================================================================================================================================================
+======================================================================================================================================================
+Local LLM Inference – Progress Summary
+Current project: Qwen 2.5 1.5B + Ollama + FastAPI + Python (Windows/VS Code)
+1. What we have covered
+Area	Covered	Status
+Model setup	Ollama installation, model download and inference	Covered
+API serving	FastAPI /health and /generate	Covered
+Functional testing	Pytest: health and inference (2 tests passed)	Passed
+Model evaluation	JSONL dataset, keyword-based PASS/FAIL, accuracy	Basic covered
+Benchmarking	Latency, tokens/sec, P50/P95 concepts and script	Basic covered
+Monitoring	CPU, RAM, disk monitoring; soak-test script	Basic covered
+Infrastructure checks	Ollama availability, model availability, API health	Basic covered
+MLflow	Experiment tracking approach and example logging script	Basic covered
+
+Note: The evaluation script is ready, but its successful execution and actual results have not yet been confirmed.
+2. What is pending
+Area	Pending work
+Evaluation	Semantic correctness, relevance, hallucination, structured evaluation metrics
+Benchmarking	TTFT, throughput, concurrency, load and stress testing
+GPU monitoring	GPU utilization, VRAM, temperature and power monitoring
+Infrastructure	Memory profiling, resource headroom, long-running stability, failure recovery
+MLflow	Log actual evaluation/benchmark results, parameters, model versions and artifacts
+Observability	Prometheus + Grafana dashboards, alerts and logging
+Production readiness	Authentication, rate limiting, model versioning, rollback and deployment validation
+
+3. Recommended completion order
+1. Complete functional and infrastructure checks.
+2. Improve model evaluation metrics.
+3. Complete latency, throughput and load benchmarks.
+4. Implement CPU/GPU monitoring and soak testing.
+5. Integrate all test results with MLflow.
+6. Build Prometheus/Grafana observability and production checks.
+Overall: We have established the basic local inference and testing pipeline. The major remaining work is rigorous evaluation, performance testing, GPU/infrastructure observability and centralized MLflow tracking.
+
+======================================================================================================================================================
+======================================================================================================================================================
+**No. We have discussed MLflow integration, but we have not yet implemented or verified actual MLflow tracking in your local LLM project.**
+
+Here is the distinction:
+
+| MLflow capability                             | Current status |
+| --------------------------------------------- | -------------- |
+| Create MLflow experiment                      | Pending        |
+| Track model name, version and source          | Pending        |
+| Track inference prompt/response               | Pending        |
+| Track inference latency and tokens/sec        | Pending        |
+| Track evaluation accuracy and metrics         | Pending        |
+| Track benchmark results (P50/P95, throughput) | Pending        |
+| Track CPU, RAM and GPU metrics                | Pending        |
+| Store evaluation datasets and artifacts       | Pending        |
+| Compare model versions/runs                   | Pending        |
+| Register models and manage lifecycle          | Pending        |
+
+### **What we should implement**
+
+I recommend a centralized MLflow experiment with these tracking groups:
+
+1. **Model tracking:** Model name, version, quantization, Ollama tag, configuration.
+2. **Inference tracking:** Prompt ID, latency, input/output tokens, success/failure.
+3. **Evaluation tracking:** Accuracy, relevance, correctness, hallucination metrics.
+4. **Performance tracking:** TTFT, tokens/sec, P50/P95 latency, concurrency.
+5. **Infrastructure tracking:** CPU, RAM, GPU utilization, VRAM.
+6. **Artifacts:** Evaluation dataset, test reports, benchmark CSVs, logs.
+
+**Important architecture decision:** Use MLflow for experiment/run tracking and model lineage/version metadata. Ollama continues serving the model. We should not assume that an Ollama model tag automatically becomes an MLflow model version.
+
+My recommendation: implement MLflow next, before moving to advanced benchmarking. This will let us record every subsequent experiment and compare model/inference performance systematically.
+
+
+
+Phase 1 — Install and start MLflow
+Step 1. Install MLflow
+In your existing project terminal, with venv activated:
+pip install mlflow
+python -c "import mlflow; print(mlflow.__version__)"
+
+Step 2. Start the MLflow tracking server
+Open a new VS Code terminal at your project root:
+mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+This gives you:
+- SQLite database: stores experiments, runs, parameters and metrics.
+- Artifact storage: stores reports, datasets and other files.
+- MLflow server: exposes tracking APIs and the UI.
+The SQLite backend also gives us a foundation for Model Registry.
+
+Open:
+
+http://localhost:5000
+MLflow UI
+
+Keep this terminal running.
+
+
+Step 3. Create a test tracking script
+Create scripts/mlflow_test.py.
+
+
+Phase 2 — What we will integrate into your existing scripts
+
+
+======================================================================================================================================================
+======================================================================================================================================================
+Understood. The README should be a **conceptual and operational handbook**, not a code tutorial.
+
+I’ve reviewed your earlier guide and will structure the `README.md` around:
+
+1. **Local setup and model management** — Ollama, Qwen, hardware, model formats and quantization.
+2. **Inference fundamentals** — tokenization, prefill, decode, KV cache, context window and streaming.
+3. **API serving** — FastAPI gateway and what is required to serve multiple enterprise users.
+4. **Functional testing and evaluation** — golden datasets, accuracy, F1, hallucination, groundedness and regression.
+5. **Performance benchmarking** — latency, TTFT, P50/P95, tokens/sec, throughput and concurrency.
+6. **Infrastructure monitoring** — CPU, RAM, GPU, VRAM, disk, KV cache and bottleneck diagnosis.
+7. **Reliability testing** — load, stress and soak testing.
+8. **MLflow** — experiments, parameters, metrics, artifacts, model identity, registry, versioning and GenAI tracing.
+9. **Fine-tuning concepts** — SFT, full fine-tuning, PEFT, LoRA, QLoRA, DPO and when to choose RAG instead. Hands-on fine-tuning will remain a later phase.
+10. **Enterprise on-prem architecture** — centralized serving, security, monitoring, model approval, deployment and rollback.
+
+It will refer to the relevant Python files (`check_model.py`, `evaluate.py`, `benchmark.py`, `monitor.py`, etc.) without reproducing their code.
+
+I also want the README to distinguish what is already tested from what is still pending: your two API tests passed, while the evaluation dataset/run, complete MLflow tracking workflow, production monitoring and fine-tuning are not yet verified as completed.
+
+File not created yet
+
+I couldn't generate the downloadable `README.md` because the data analysis capability is temporarily unavailable. It may become available again in approximately **20 hours 48 minutes**; this is an estimate, not a guarantee. I haven't created or modified a file, so there is no valid download link yet.
