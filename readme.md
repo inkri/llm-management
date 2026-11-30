@@ -119,3 +119,17 @@ Serve → Test → Evaluate → Benchmark → Monitor → Resilience → Track �
 - Change one variable at a time; compare under identical conditions.
 - Keep serving, quality, performance, monitoring, tracking and governance distinct.
 - Always retain a rollback path before approving a model.
+
+
+
+## Next TODO
+Not yet covered (highest value first):
+- RAG — chunking, embeddings, vector DB, reranking, citations.
+- Agents & tool calls — function calling, MCP, multi-step orchestration.
+- Security — prompt injection/jailbreak, auth, rate limits, secrets, sandboxing.
+- Observability — tracing (OpenTelemetry), token/cost metrics, Prometheus/Grafana.
+- Serving scale — vLLM/TGI, batching, KV/semantic caching, structured/grammar decoding.
+- Model registry & CI/CD — versioning, A/B + canary, rollback automation.
+- Drift & feedback loop — quality drift monitoring, human feedback, retraining.
+- Eval rigor — judge bias, statistical significance, human eval, red-teaming.
+- Ops/legal — licensing/provenance, data lineage, cost budgeting, long-context/memory.
