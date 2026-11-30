@@ -1,0 +1,174 @@
+# RUNBOOK — Setup & Operations
+
+Operational reference: one-time setup, then what to run and verify for each
+script. For concepts and design rationale see `setup_notes.md`; for the project
+overview see `readme.md`. Commands are PowerShell (Windows).
+
+---
+
+## 1. One-time setup
+
+### 1.1 Python environment
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 1.2 Model runtime
+
+```powershell
+ollama pull qwen2.5:1.5b
+ollama list
+ollama ps
+nvidia-smi
+```
+
+### 1.3 Configuration (optional `.env`)
+
+Scripts read environment variables (a `.env` file at the project root is loaded
+automatically). Copy the template below into `.env` and adjust as needed.
+
+```dotenv
+LLM_GATEWAY_URL=http://127.0.0.1:8000
+OLLAMA_URL=http://127.0.0.1:11434
+LLM_MODEL=qwen2.5:1.5b
+LLM_TIMEOUT=180
+MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+MLFLOW_EXPERIMENT=Local-LLM-Inference
+LOG_LEVEL=INFO
+```
+
+### 1.4 Start the services (separate terminals)
+
+```powershell
+# Terminal A — MLflow tracking server
+mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000
+
+# Terminal B — FastAPI gateway
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Ollama must be running (a Windows service is fine; otherwise `ollama serve`).
+
+---
+
+## 2. Run & check each script
+
+> Run from the project root with the venv active. Scripts create `reports/`
+> automatically and print structured logs. All accept `--help`.
+
+### 2.1 `scripts/check_model.py` — smoke test
+
+```powershell
+python scripts/check_model.py --json reports/check.json
+```
+
+- **Verifies:** Ollama reachable, model installed, one inference returns text.
+- **Check:** log shows `ALL CHECKS PASSED` and the model **digest**.
+- **Output:** optional JSON report.
+- **Exit:** `0` ok · `1` server unreachable · `2` model missing · `3` inference error · `4` empty response.
+
+### 2.2 Gateway + functional tests
+
+```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8000   # if not already running
+pytest -v
+```
+
+- **Check:** `/health` returns `healthy`; `pytest` shows `2 passed`.
+- **Explore:** Swagger at <http://127.0.0.1:8000/docs>.
+
+### 2.3 `scripts/evaluate.py` — quality
+
+```powershell
+python scripts/evaluate.py --min-pass-rate 0.8 --mlflow
+```
+
+- **Verifies:** golden-dataset quality (`data/eval.jsonl`, keyword checks).
+- **Check:** printed pass rate `>=` threshold; report at `reports/evaluation_results.json`.
+- **Exit:** `0` ok · `1` below threshold · `2` dataset problem.
+- **`--mlflow`:** logs metrics + report artifact.
+
+### 2.4 `scripts/benchmark.py` — performance
+
+```powershell
+python scripts/benchmark.py --requests 20 --warmup 3 --concurrency 1 --mlflow
+```
+
+- **Verifies:** latency distribution + throughput (warm model).
+- **Outputs:** `reports/benchmark_results.json`, `reports/benchmark_requests.csv`.
+- **Check:** P50/P95/P99, throughput, tokens/sec recorded; failure count `0`.
+- **Exit:** `0` ok · non-zero if any request failed.
+- **Tip:** keep `--concurrency` low on a 6 GB GPU; Ollama may serialise.
+
+### 2.5 `scripts/monitor.py` — resources
+
+```powershell
+python scripts/monitor.py --samples 60 --interval 2
+```
+
+- **Verifies:** CPU/RAM/disk (and GPU/VRAM when `nvidia-smi` exists).
+- **Outputs:** `reports/system_metrics.csv`, `reports/system_metrics_summary.json`.
+- **Check:** headroom is adequate; RAM/VRAM flat (no growing trend).
+- **Tip:** run alongside a benchmark or soak test. Use `--no-gpu` to skip GPU.
+
+### 2.6 `scripts/soak_test.py` — stability
+
+```powershell
+python scripts/soak_test.py --duration 300 --concurrency 2 --mlflow
+```
+
+- **Verifies:** sustained-load stability; success rate and latency drift.
+- **Output:** `reports/soak_results.json`.
+- **Check:** success rate high, failures `0`, latency stable over time.
+- **Graceful stop:** `Ctrl+C` finishes in-flight requests and still writes the report.
+- **Exit:** `0` no failures · `1` failures occurred.
+
+### 2.7 `scripts/mlflow_test.py` — tracking connectivity
+
+```powershell
+python scripts/mlflow_test.py
+```
+
+- **Verifies:** tracking server reachable; logs **real** model identity (no fake metrics).
+- **Check in UI** (<http://127.0.0.1:5000>): run `mlflow-connectivity-test` shows
+  `model_name`, `model_digest`, `model_size_bytes`, `model_quantization_level`, tags, `notes.txt`.
+- **Exit:** `0` ok · `1` tracking failure · `2` mlflow not installed.
+
+---
+
+## 3. Recommended sequence
+
+`check_model` → gateway + `pytest` → `evaluate` → `benchmark` (with `monitor`) →
+`soak_test` (with `monitor`) → `mlflow_test` → inspect/compare runs in the UI.
+
+---
+
+## 4. Exit-code summary
+
+| Script | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| check_model | ok | server down | model missing | inference error | empty response |
+| evaluate | ok | below threshold | dataset error | - | - |
+| benchmark | ok | - | all failed | - | some requests failed |
+| monitor | ok | - | - | - | - |
+| soak_test | no failures | failures | - | - | - |
+| mlflow_test | ok | tracking failure | mlflow missing | - | - |
+
+---
+
+## 5. Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `Connection refused :11434` | Ollama running? `ollama list` |
+| `Connection refused :8000` | Gateway running? (`uvicorn ...`) |
+| Model not found | `ollama pull qwen2.5:1.5b`; match `LLM_MODEL` |
+| Import error | venv active; `pip install -r requirements.txt` |
+| Requests time out | Model cold/slow; raise `LLM_TIMEOUT` |
+| CUDA out of memory | Lower model/context/concurrency; check `nvidia-smi` |
+| MLflow UI empty | Tracking server up on :5000; URI/experiment match |
+| GPU util low | Ollama may be CPU-offloading; check `ollama ps` |
